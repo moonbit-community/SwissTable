@@ -324,7 +324,7 @@ pub fn[K : Hash + Eq, V] T::set(self : T[K, V], key : K, value : V) -> Unit {
     self.grow()
   }
 
-  let hash = key.hash()
+  let hash = Hash::hash(key)
   let h2 = get_ctrl_byte(hash)
   let slot = self.find_insert_slot(hash, key)
 
@@ -393,7 +393,8 @@ pub fn[K : Hash + Eq, V] T::set(self : T[K, V], key : K, value : V) -> Unit {
 
 ///|
 /// 用于索引访问的操作符函数
-pub fn[K : Hash + Eq, V] T::op_set(self : T[K, V], key : K, value : V) -> Unit {
+#alias("_[_]=_")
+pub fn[K : Hash + Eq, V] T::set_at(self : T[K, V], key : K, value : V) -> Unit {
   self.set(key, value)
 }
 
@@ -414,7 +415,7 @@ pub fn[K : Hash + Eq, V] T::op_set(self : T[K, V], key : K, value : V) -> Unit {
 /// let value = map.get("one") // 返回 Some(1)
 /// ```
 pub fn[K : Hash + Eq, V] T::get(self : T[K, V], key : K) -> V? {
-  let hash = key.hash()
+  let hash = Hash::hash(key)
   let idx = self.find_bucket(hash, key)
 
   if idx >= 0 {
@@ -429,7 +430,8 @@ pub fn[K : Hash + Eq, V] T::get(self : T[K, V], key : K) -> V? {
 
 ///|
 /// 用于索引访问的操作符函数
-pub fn[K : Hash + Eq, V] T::op_get(self : T[K, V], key : K) -> V? {
+#alias("_[_]")
+pub fn[K : Hash + Eq, V] T::at(self : T[K, V], key : K) -> V? {
   self.get(key)
 }
 
@@ -449,7 +451,7 @@ pub fn[K : Hash + Eq, V] T::get_or_default(
 ///|
 /// 检查键是否存在于哈希表中
 pub fn[K : Hash + Eq, V] T::contains(self : T[K, V], key : K) -> Bool {
-  let hash = key.hash()
+  let hash = Hash::hash(key)
   let idx = self.find_bucket(hash, key)
   idx >= 0
 }
@@ -468,7 +470,7 @@ pub fn[K : Hash + Eq, V] T::contains(self : T[K, V], key : K) -> Bool {
 /// map.remove("one")
 /// ```
 pub fn[K : Hash + Eq, V] T::remove(self : T[K, V], key : K) -> Unit {
-  let hash = key.hash()
+  let hash = Hash::hash(key)
   let idx = self.find_bucket(hash, key)
 
   if idx >= 0 {
@@ -483,7 +485,7 @@ pub fn[K : Hash + Eq, V] T::remove(self : T[K, V], key : K) -> Unit {
 ///|
 /// 创建一个迭代器来遍历哈希表中的所有键值对
 pub fn[K, V] T::iter(self : T[K, V]) -> Iter[(K, V)] {
-  let entries = Array::new()
+  let entries = Array()
 
   let mut i = 0
   while i < self.capacity {
@@ -567,7 +569,7 @@ pub fn[K, V] T::eachi(self : T[K, V], f : (Int, K, V) -> Unit) -> Unit {
 ///|
 /// 将哈希表转换为数组
 pub fn[K, V] T::to_array(self : T[K, V]) -> Array[(K, V)] {
-  let result = Array::new()
+  let result = Array()
   self.each(fn(k, v) { result.push((k, v)) })
   result
 }

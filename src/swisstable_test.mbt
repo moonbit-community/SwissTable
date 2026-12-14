@@ -15,12 +15,12 @@
 ///|
 /// 测试基本的创建和容量设置
 test "SwissTable/创建" {
-  let map : T[String, Int] = new()
+  let map : @SwissTable.T[String, Int] = @SwissTable.new()
   inspect(map.capacity(), content="8")
   inspect(map.size(), content="0")
   inspect(map.is_empty(), content="true")
 
-  let map2 : T[String, Int] = new(capacity=20)
+  let map2 : @SwissTable.T[String, Int] = @SwissTable.new(capacity=20)
   // 容量应该被调整为大于等于20的最小2的幂，即32
   inspect(map2.capacity(), content="32")
 }
@@ -28,7 +28,7 @@ test "SwissTable/创建" {
 ///|
 /// 测试插入和查找操作
 test "SwissTable/插入和查找" {
-  let map : T[String, Int] = new()
+  let map : @SwissTable.T[String, Int] = @SwissTable.new()
 
   // 测试插入
   map.set("one", 1)
@@ -57,7 +57,7 @@ test "SwissTable/插入和查找" {
 ///|
 /// 测试更新已存在的键
 test "SwissTable/更新" {
-  let map : T[String, Int] = new()
+  let map : @SwissTable.T[String, Int] = @SwissTable.new()
 
   map.set("key", 1)
   debug_inspect(map.get("key"), content="Some(1)")
@@ -72,7 +72,7 @@ test "SwissTable/更新" {
 ///|
 /// 测试删除操作
 test "SwissTable/删除" {
-  let map : T[String, Int] = new()
+  let map : @SwissTable.T[String, Int] = @SwissTable.new()
 
   map.set("one", 1)
   map.set("two", 2)
@@ -92,7 +92,7 @@ test "SwissTable/删除" {
 ///|
 /// 测试清空操作
 test "SwissTable/清空" {
-  let map : T[String, Int] = new()
+  let map : @SwissTable.T[String, Int] = @SwissTable.new()
 
   map.set("one", 1)
   map.set("two", 2)
@@ -109,7 +109,7 @@ test "SwissTable/清空" {
 /// 测试从数组创建哈希表
 test "SwissTable/从数组创建" {
   let arr = [("one", 1), ("two", 2), ("three", 3)]
-  let map = from_array(arr)
+  let map = @SwissTable.from_array(arr)
 
   inspect(map.size(), content="3")
   debug_inspect(map.get("one"), content="Some(1)")
@@ -118,7 +118,7 @@ test "SwissTable/从数组创建" {
 
   // 测试重复键
   let arr2 = [("one", 1), ("one", 100)]
-  let map2 = from_array(arr2)
+  let map2 = @SwissTable.from_array(arr2)
   inspect(map2.size(), content="1")
   debug_inspect(map2.get("one"), content="Some(100)")
 }
@@ -128,7 +128,7 @@ test "SwissTable/从数组创建" {
 test "SwissTable/从固定数组创建" {
   // 直接使用字面量创建固定数组
   let fixed_arr : FixedArray[(String, Int)] = [("one", 1), ("two", 2)]
-  let map = of(fixed_arr)
+  let map = @SwissTable.of(fixed_arr)
 
   inspect(map.size(), content="2")
   debug_inspect(map.get("one"), content="Some(1)")
@@ -138,7 +138,7 @@ test "SwissTable/从固定数组创建" {
 ///|
 /// 测试迭代和遍历操作
 test "SwissTable/迭代" {
-  let map : T[String, Int] = new()
+  let map : @SwissTable.T[String, Int] = @SwissTable.new()
   map.set("one", 1)
   map.set("two", 2)
 
@@ -170,8 +170,8 @@ test "SwissTable/迭代" {
   let mut continue_loop = true
   while continue_loop {
     match iter.next() {
-      IterResult::Value(_, _) => count = count + 1
-      IterResult::End => continue_loop = false
+      @SwissTable.IterResult::Value(_, _) => count = count + 1
+      @SwissTable.IterResult::End => continue_loop = false
     }
   }
   inspect(count, content="2")
@@ -181,7 +181,7 @@ test "SwissTable/迭代" {
 /// 测试自动扩容机制
 test "SwissTable/自动扩容" {
   // 创建一个小容量的哈希表
-  let map : T[Int, Int] = new(capacity=8)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=8)
 
   // 插入多个元素
   for i = 0; i < 7; i = i + 1 {
@@ -213,7 +213,7 @@ test "SwissTable/Robin Hood策略" {
   // 1. 创建一个哈希表并填充到接近扩容阈值
   // 2. 验证在高负载下仍能正确插入和查找元素
 
-  let map : T[Int, Int] = new(capacity=16)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=16)
 
   // 插入12个元素（接近负载因子极限7/8 * 16 = 14）
   for i = 0; i < 12; i = i + 1 {
@@ -237,8 +237,8 @@ test "SwissTable/Robin Hood策略" {
 ///|
 /// 测试相等性比较
 test "SwissTable/相等性比较" {
-  let map1 : T[String, Int] = new()
-  let map2 : T[String, Int] = new()
+  let map1 : @SwissTable.T[String, Int] = @SwissTable.new()
+  let map2 : @SwissTable.T[String, Int] = @SwissTable.new()
 
   // 两个空哈希表应该相等
   inspect(map1 == map2, content="true")
@@ -262,21 +262,21 @@ test "SwissTable/相等性比较" {
 /// 测试不同类型作为键
 test "SwissTable/不同类型键" {
   // 测试整数键
-  let map1 : T[Int, String] = new()
+  let map1 : @SwissTable.T[Int, String] = @SwissTable.new()
   map1.set(1, "one")
   map1.set(2, "two")
 
   debug_inspect(map1.get(1), content="Some(\"one\")")
 
   // 测试布尔键
-  let map2 : T[Bool, String] = new()
+  let map2 : @SwissTable.T[Bool, String] = @SwissTable.new()
   map2.set(true, "真")
   map2.set(false, "假")
 
   debug_inspect(map2.get(true), content="Some(\"真\")")
 
   // 测试元组键
-  let map3 : T[(Int, String), Int] = new()
+  let map3 : @SwissTable.T[(Int, String), Int] = @SwissTable.new()
   map3.set((1, "one"), 100)
   map3.set((2, "two"), 200)
 
@@ -286,7 +286,7 @@ test "SwissTable/不同类型键" {
 ///|
 /// 测试大数据量
 test "SwissTable/大数据量" {
-  let map : T[Int, Int] = new()
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new()
 
   // 插入20个元素，更少更可靠
   for i = 0; i < 20; i = i + 1 {
@@ -321,7 +321,7 @@ test "SwissTable/大数据量" {
 ///|
 /// 测试操作符方法
 test "SwissTable/操作符" {
-  let map : T[String, Int] = new()
+  let map : @SwissTable.T[String, Int] = @SwissTable.new()
 
   // 使用op_set
   map["one"] = 1
@@ -336,7 +336,7 @@ test "SwissTable/操作符" {
 /// 测试打印哈希表信息
 test "SwissTable/打印信息" {
   // 创建一个初始容量为8的哈希表
-  let map : T[Int, Int] = new(capacity=8)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=8)
 
   // 打印初始容量
   let initial_capacity = map.capacity()
@@ -360,7 +360,7 @@ test "SwissTable/打印信息" {
 ///|
 /// 测试扩容机制
 test "SwissTable/扩容验证" {
-  let map : T[Int, Int] = new(capacity=8)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=8)
 
   // 验证初始容量
   inspect(map.capacity(), content="8")
@@ -392,7 +392,7 @@ test "SwissTable/扩容验证" {
 /// 测试极限情况
 test "SwissTable/极限情况" {
   // 创建一个小容量的哈希表
-  let map : T[Int, Int] = new(capacity=4)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=4)
 
   // 添加足够多的元素以触发多次扩容
   for i = 0; i < 20; i = i + 1 {
@@ -430,7 +430,7 @@ test "SwissTable/极限情况" {
 ///|
 /// 测试特殊哈希值处理
 test "SwissTable/特殊哈希值" {
-  let map : T[Int, Int] = new(capacity=8)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=8)
 
   // 添加一些可能产生特殊哈希值的键
   // 这些键在模8时会产生相同的余数，可能导致冲突
@@ -469,7 +469,7 @@ test "SwissTable/特殊哈希值" {
 ///|
 /// 测试复杂哈希冲突场景
 test "SwissTable/复杂哈希冲突" {
-  let map : T[Int, String] = new(capacity=4)
+  let map : @SwissTable.T[Int, String] = @SwissTable.new(capacity=4)
 
   // 添加一些会产生哈希冲突的键
   // 在小容量哈希表中，这些键可能映射到相同的桶
@@ -524,7 +524,7 @@ test "SwissTable/溢出处理" {
   // 这个函数在内部实现中应该能处理大数字
 
   // 创建一个哈希表并设置大容量
-  let map : T[Int, Int] = new(capacity=1000)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=1000)
 
   // 验证容量是2的幂
   let cap = map.capacity()
@@ -545,7 +545,7 @@ test "SwissTable/溢出处理" {
 ///|
 /// 测试空哈希表的特殊行为
 test "SwissTable/空哈希表" {
-  let map : T[Int, String] = new()
+  let map : @SwissTable.T[Int, String] = @SwissTable.new()
 
   // 验证空哈希表的基本属性
   inspect(map.size(), content="0")
@@ -565,8 +565,8 @@ test "SwissTable/空哈希表" {
   let mut continue_loop = true
   while continue_loop {
     match iter.next() {
-      IterResult::Value(_, _) => has_values = true
-      IterResult::End => continue_loop = false
+      @SwissTable.IterResult::Value(_, _) => has_values = true
+      @SwissTable.IterResult::End => continue_loop = false
     }
   }
   inspect(has_values, content="false")
@@ -579,7 +579,7 @@ test "SwissTable/空哈希表" {
 ///|
 /// 测试删除后重新插入
 test "SwissTable/删除后重新插入" {
-  let map : T[Int, String] = new(capacity=8)
+  let map : @SwissTable.T[Int, String] = @SwissTable.new(capacity=8)
 
   // 添加一些元素
   for i = 0; i < 6; i = i + 1 {
@@ -623,7 +623,7 @@ test "SwissTable/删除后重新插入" {
 ///|
 /// 测试大量删除后的重新平衡
 test "SwissTable/大量删除后重新平衡" {
-  let map : T[Int, Int] = new(capacity=16)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=16)
 
   // 添加足够多的元素以接近扩容阈值
   for i = 0; i < 12; i = i + 1 {
@@ -664,7 +664,7 @@ test "SwissTable/大量删除后重新平衡" {
 ///|
 /// 测试特殊哈希冲突模式
 test "SwissTable/特殊哈希冲突模式" {
-  let map : T[Int, String] = new(capacity=8)
+  let map : @SwissTable.T[Int, String] = @SwissTable.new(capacity=8)
 
   // 添加一些可能导致特殊冲突模式的键
   // 这些键在哈希表容量为8时可能映射到相同的位置
@@ -717,7 +717,7 @@ test "SwissTable/特殊哈希冲突模式" {
 ///|
 /// 测试特殊None分支和删除操作
 test "SwissTable/特殊None分支" {
-  let map : T[Int, Int] = new(capacity=8)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=8)
 
   // 添加一些元素
   map.set(0, 100)
@@ -752,7 +752,7 @@ test "SwissTable/特殊None分支" {
 test "SwissTable/溢出处理边缘情况" {
   // 测试power_2_above_internal函数的溢出处理
   // 创建一个哈希表并设置较大但安全的容量
-  let map : T[Int, Int] = new(capacity=65536) // 使用更小的值：2^16
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=65536) // 使用更小的值：2^16
 
   // 验证容量是2的幂
   let cap = map.capacity()
@@ -774,7 +774,7 @@ test "SwissTable/溢出处理边缘情况" {
 /// 测试Robin Hood插入策略的复杂情况
 test "SwissTable/Robin Hood复杂插入" {
   // 创建一个小容量的哈希表
-  let map : T[Int, Int] = new(capacity=4)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=4)
 
   // 添加一些元素，这些元素的哈希值会导致冲突
   map.set(0, 100)
@@ -810,9 +810,9 @@ test "SwissTable/Robin Hood复杂插入" {
 ///|
 /// 测试哈希表的相等性比较
 test "SwissTable/相等性比较复杂情况" {
-  let map1 : T[Int, Int] = new()
-  let map2 : T[Int, Int] = new()
-  let map3 : T[Int, Int] = new()
+  let map1 : @SwissTable.T[Int, Int] = @SwissTable.new()
+  let map2 : @SwissTable.T[Int, Int] = @SwissTable.new()
+  let map3 : @SwissTable.T[Int, Int] = @SwissTable.new()
 
   // 添加相同的元素
   for i = 0; i < 10; i = i + 1 {
@@ -839,14 +839,14 @@ test "SwissTable/相等性比较复杂情况" {
 
   // 清空map1并创建一个空的map4
   map1.clear()
-  let map4 : T[Int, Int] = new()
+  let map4 : @SwissTable.T[Int, Int] = @SwissTable.new()
   inspect(map1 == map4, content="true")
 }
 
 ///|
 /// 测试字符串表示
 test "SwissTable/字符串表示" {
-  let map : T[Int, String] = new()
+  let map : @SwissTable.T[Int, String] = @SwissTable.new()
 
   // 添加一些元素
   map.set(1, "one")
@@ -854,14 +854,14 @@ test "SwissTable/字符串表示" {
   map.set(3, "three")
 
   // 验证字符串表示（这里我们只能验证map不为空）
-  let str = map.to_string()
+  let str = Show::to_string(map)
   inspect(str.length() > 0, content="true")
 }
 
 ///|
 /// 测试迭代器的复杂情况
 test "SwissTable/迭代器复杂情况" {
-  let map : T[Int, String] = new(capacity=4)
+  let map : @SwissTable.T[Int, String] = @SwissTable.new(capacity=4)
 
   // 添加一些元素
   map.set(1, "one")
@@ -877,27 +877,27 @@ test "SwissTable/迭代器复杂情况" {
   let mut continue_loop = true
   while continue_loop {
     match iter.next() {
-      IterResult::Value(_, _) => count = count + 1
+      @SwissTable.IterResult::Value(_, _) => count = count + 1
       // 不检查具体值，因为顺序可能不确定
-      IterResult::End => continue_loop = false
+      @SwissTable.IterResult::End => continue_loop = false
     }
   }
 
   inspect(count, content="2")
 
   // 测试空哈希表的迭代器
-  let empty_map : T[Int, String] = new()
+  let empty_map : @SwissTable.T[Int, String] = @SwissTable.new()
   let empty_iter = empty_map.iter2()
   match empty_iter.next() {
-    IterResult::Value(_, _) => inspect(false, content="false") // 不应该有值
-    IterResult::End => inspect(true, content="true") // 应该立即结束
+    @SwissTable.IterResult::Value(_, _) => inspect(false, content="false") // 不应该有值
+    @SwissTable.IterResult::End => inspect(true, content="true") // 应该立即结束
   }
 }
 
 ///|
 /// 测试哈希表的扩容和收缩
 test "SwissTable/扩容和收缩" {
-  let map : T[Int, Int] = new(capacity=4)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=4)
 
   // 添加足够的元素触发多次扩容
   for i = 0; i < 30; i = i + 1 {
@@ -948,7 +948,7 @@ test "SwissTable/扩容和收缩" {
 
 ///|
 test "SwissTable/each 空表" {
-  let map : T[Int, String] = new()
+  let map : @SwissTable.T[Int, String] = @SwissTable.new()
   let mut count = 0
   map.each(fn(_, _) { count = count + 1 })
   inspect(count, content="0")
@@ -956,7 +956,7 @@ test "SwissTable/each 空表" {
 
 ///|
 test "SwissTable/eachi 空表" {
-  let map : T[Int, String] = new()
+  let map : @SwissTable.T[Int, String] = @SwissTable.new()
   let mut count = 0
   map.eachi(fn(_, _, _) { count = count + 1 })
   inspect(count, content="0")
@@ -966,7 +966,7 @@ test "SwissTable/eachi 空表" {
 
 ///|
 test "SwissTable/to_array 内容" {
-  let map : T[Int, Int] = new()
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new()
   map.set(5, 50)
   map.set(10, 100)
   let arr = map.to_array()
@@ -990,17 +990,17 @@ test "SwissTable/to_array 内容" {
 
 ///|
 test "SwissTable/字符串表示 空表" {
-  let map : T[Int, String] = new()
-  let s = map.to_string()
+  let map : @SwissTable.T[Int, String] = @SwissTable.new()
+  let s = Show::to_string(map)
   inspect(s, content="{}")
 }
 
 ///|
 test "SwissTable/字符串表示 格式" {
-  let map : T[String, Int] = new()
+  let map : @SwissTable.T[String, Int] = @SwissTable.new()
   map.set("a", 1)
   map.set("b", 2)
-  let s = map.to_string()
+  let s = Show::to_string(map)
   inspect(s.contains(", "), content="true")
 }
 
@@ -1008,8 +1008,8 @@ test "SwissTable/字符串表示 格式" {
 
 ///|
 test "SwissTable/相等性 不同容量" {
-  let map1 : T[Int, Int] = new(capacity=16)
-  let map2 : T[Int, Int] = new(capacity=8)
+  let map1 : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=16)
+  let map2 : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=8)
   for i = 0; i < 5; i = i + 1 {
     map1.set(i, i * 10)
     map2.set(i, i * 10)
@@ -1020,7 +1020,7 @@ test "SwissTable/相等性 不同容量" {
 ///|
 /// 测试 None 分支的处理
 test "SwissTable/None分支处理" {
-  let map : T[Int, Int] = new(capacity=4)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=4)
 
   // 添加一些元素，然后删除
   map.set(0, 100)
@@ -1046,7 +1046,7 @@ test "SwissTable/None分支处理" {
 /// 测试特殊的 Robin Hood 插入情况
 test "SwissTable/Robin Hood特殊插入" {
   // 创建一个小容量的哈希表
-  let map : T[Int, Int] = new(capacity=4)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=4)
 
   // 添加一系列会产生冲突的元素
   map.set(0, 100)
@@ -1075,23 +1075,23 @@ test "SwissTable/Robin Hood特殊插入" {
 /// 测试 Show 实现的边缘情况
 test "SwissTable/Show实现边缘情况" {
   // 测试空表
-  let empty_map : T[Int, Int] = new()
-  let empty_str = empty_map.to_string()
+  let empty_map : @SwissTable.T[Int, Int] = @SwissTable.new()
+  let empty_str = Show::to_string(empty_map)
   inspect(empty_str, content="{}")
 
   // 测试单元素表
-  let single_map : T[Int, Int] = new()
+  let single_map : @SwissTable.T[Int, Int] = @SwissTable.new()
   single_map.set(42, 100)
-  let single_str = single_map.to_string()
+  let single_str = Show::to_string(single_map)
   inspect(single_str.contains("42: 100"), content="true")
   inspect(single_str.contains(","), content="false") // 单元素不应有逗号
 
   // 测试多元素表，确保分隔符正确
-  let multi_map : T[Int, Int] = new()
+  let multi_map : @SwissTable.T[Int, Int] = @SwissTable.new()
   multi_map.set(1, 100)
   multi_map.set(2, 200)
   multi_map.set(3, 300)
-  let multi_str = multi_map.to_string()
+  let multi_str = Show::to_string(multi_map)
   inspect(multi_str.contains(", "), content="true")
 }
 
@@ -1099,27 +1099,27 @@ test "SwissTable/Show实现边缘情况" {
 /// 测试 power_2_above_internal 函数的边缘情况
 test "SwissTable/Power2Above边缘情况" {
   // 测试各种边界值
-  let map1 : T[String, Int] = new(capacity=0) // 应该得到最小容量8
+  let map1 : @SwissTable.T[String, Int] = @SwissTable.new(capacity=0) // 应该得到最小容量8
   inspect(map1.capacity(), content="8")
 
-  let map2 : T[String, Int] = new(capacity=7) // 应该得到8
+  let map2 : @SwissTable.T[String, Int] = @SwissTable.new(capacity=7) // 应该得到8
   inspect(map2.capacity(), content="8")
 
-  let map3 : T[String, Int] = new(capacity=8) // 应该保持8
+  let map3 : @SwissTable.T[String, Int] = @SwissTable.new(capacity=8) // 应该保持8
   inspect(map3.capacity(), content="8")
 
-  let map4 : T[String, Int] = new(capacity=9) // 应该得到16
+  let map4 : @SwissTable.T[String, Int] = @SwissTable.new(capacity=9) // 应该得到16
   inspect(map4.capacity(), content="16")
 
   // 测试大容量
-  let map5 : T[String, Int] = new(capacity=1000) // 应该得到1024
+  let map5 : @SwissTable.T[String, Int] = @SwissTable.new(capacity=1000) // 应该得到1024
   inspect(map5.capacity(), content="1024")
 }
 
 ///|
 /// 测试多次扩容和收缩
 test "SwissTable/多次扩容收缩" {
-  let map : T[Int, Int] = new(capacity=4)
+  let map : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=4)
 
   // 添加足够的元素触发多次扩容
   for i = 0; i < 50; i = i + 1 {
@@ -1158,8 +1158,8 @@ test "SwissTable/多次扩容收缩" {
 /// 测试相等性比较的特殊情况
 test "SwissTable/相等性特殊情况" {
   // 创建两个空表
-  let map1 : T[Int, Int] = new()
-  let map2 : T[Int, Int] = new()
+  let map1 : @SwissTable.T[Int, Int] = @SwissTable.new()
+  let map2 : @SwissTable.T[Int, Int] = @SwissTable.new()
   inspect(map1 == map2, content="true")
 
   // 一个表为空，一个有元素
@@ -1167,17 +1167,17 @@ test "SwissTable/相等性特殊情况" {
   inspect(map1 == map2, content="false")
 
   // 键相同但值不同
-  let map3 : T[Int, Int] = new()
+  let map3 : @SwissTable.T[Int, Int] = @SwissTable.new()
   map3.set(1, 200)
   inspect(map2 == map3, content="false")
 
   // 键值对数量相同但内容不同
-  let map4 : T[Int, Int] = new()
+  let map4 : @SwissTable.T[Int, Int] = @SwissTable.new()
   map4.set(2, 100)
   inspect(map2 == map4, content="false")
 
   // 相同键值对但容量不同
-  let map5 : T[Int, Int] = new(capacity=16)
+  let map5 : @SwissTable.T[Int, Int] = @SwissTable.new(capacity=16)
   map5.set(1, 100)
   inspect(map2 == map5, content="true")
 }
@@ -1185,7 +1185,7 @@ test "SwissTable/相等性特殊情况" {
 ///|
 /// 测试 op_get 和 op_set 操作符
 test "SwissTable/操作符详细测试" {
-  let map : T[String, Int] = new()
+  let map : @SwissTable.T[String, Int] = @SwissTable.new()
 
   // 测试 op_set
   map["key1"] = 100
@@ -1208,7 +1208,7 @@ test "SwissTable/操作符详细测试" {
 ///|
 /// 测试迭代器的所有分支
 test "SwissTable/迭代器完整测试" {
-  let map : T[Int, String] = new(capacity=8)
+  let map : @SwissTable.T[Int, String] = @SwissTable.new(capacity=8)
 
   // 测试空表迭代
   let mut empty_count = 0
@@ -1234,13 +1234,13 @@ test "SwissTable/迭代器完整测试" {
   let iter = map.iter2()
   while true {
     match iter.next() {
-      IterResult::Value(k, v) => {
+      @SwissTable.IterResult::Value(k, v) => {
         count = count + 1
         // 使用k和v避免警告
         inspect(k > 0, content="true")
         inspect(v.length() > 0, content="true")
       }
-      IterResult::End => break
+      @SwissTable.IterResult::End => break
     }
   }
   inspect(count, content="3")
@@ -1251,8 +1251,8 @@ test "SwissTable/迭代器完整测试" {
   let iter2 = map.iter2()
   while true {
     match iter2.next() {
-      IterResult::Value(_, _) => count = count + 1
-      IterResult::End => break
+      @SwissTable.IterResult::Value(_, _) => count = count + 1
+      @SwissTable.IterResult::End => break
     }
   }
   inspect(count, content="2")

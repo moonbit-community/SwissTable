@@ -854,7 +854,7 @@ test "SwissTable/字符串表示" {
   map.set(3, "three")
 
   // 验证字符串表示（这里我们只能验证map不为空）
-  let str = map.to_string()
+  let str = Show::to_string(map)
   inspect(str.length() > 0, content="true")
 }
 
@@ -991,7 +991,7 @@ test "SwissTable/to_array 内容" {
 ///|
 test "SwissTable/字符串表示 空表" {
   let map : T[Int, String] = new()
-  let s = map.to_string()
+  let s = Show::to_string(map)
   inspect(s, content="{}")
 }
 
@@ -1000,7 +1000,7 @@ test "SwissTable/字符串表示 格式" {
   let map : T[String, Int] = new()
   map.set("a", 1)
   map.set("b", 2)
-  let s = map.to_string()
+  let s = Show::to_string(map)
   inspect(s.contains(", "), content="true")
 }
 
@@ -1076,13 +1076,13 @@ test "SwissTable/Robin Hood特殊插入" {
 test "SwissTable/Show实现边缘情况" {
   // 测试空表
   let empty_map : T[Int, Int] = new()
-  let empty_str = empty_map.to_string()
+  let empty_str = Show::to_string(empty_map)
   inspect(empty_str, content="{}")
 
   // 测试单元素表
   let single_map : T[Int, Int] = new()
   single_map.set(42, 100)
-  let single_str = single_map.to_string()
+  let single_str = Show::to_string(single_map)
   inspect(single_str.contains("42: 100"), content="true")
   inspect(single_str.contains(","), content="false") // 单元素不应有逗号
 
@@ -1091,7 +1091,7 @@ test "SwissTable/Show实现边缘情况" {
   multi_map.set(1, 100)
   multi_map.set(2, 200)
   multi_map.set(3, 300)
-  let multi_str = multi_map.to_string()
+  let multi_str = Show::to_string(multi_map)
   inspect(multi_str.contains(", "), content="true")
 }
 
